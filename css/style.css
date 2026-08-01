@@ -1,0 +1,328 @@
+* { box-sizing: border-box; }
+    html, body { min-height: 100%; margin: 0; }
+    body {
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #e9e9ed;
+    }
+    .stage {
+      position: relative;
+      width: min(375px, calc(100vw - 48px), calc((100vh - 48px) * 375 / 812));
+      aspect-ratio: 375 / 812;
+      filter: drop-shadow(0 16px 40px rgba(0, 0, 0, .16));
+    }
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .state-image {
+      display: none;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      clip-path: inset(46.67% 0 0 0);
+      pointer-events: none;
+    }
+    .stage.is-frame-15 .state-image { display: block; }
+    .selected-art {
+      display: none;
+      position: absolute;
+      z-index: 1;
+      left: 6.4%;
+      top: 71.182%;
+      width: 30.133%;
+      height: auto;
+    }
+    .stage.is-frame-15 .selected-art { display: block; }
+    .result-image {
+      display: none;
+      position: absolute;
+      z-index: 4;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .stage.is-frame-17 .result-image { display: block; }
+    .bbq-thumb {
+      display: none;
+      position: absolute;
+      z-index: 6;
+      left: 11.45%;
+      top: 17.85%;
+      width: 18.2%;
+      height: 9.35%;
+      padding: 2px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .stage.is-frame-17 .bbq-thumb { display: block; }
+    .retry-state-image {
+      display: none;
+      position: absolute;
+      z-index: 8;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .stage.is-retry .retry-state-image { display: block; }
+    .retry-choice-2-image {
+      display: none;
+      position: absolute;
+      z-index: 10;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .stage.is-retry-choice-2 .retry-choice-2-image { display: block; }
+    .retry-choice-3-image {
+      display: none;
+      position: absolute;
+      z-index: 12;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .stage.is-retry-choice-3 .retry-choice-3-image { display: block; }
+    .salad-result-image {
+      display: none;
+      position: absolute;
+      z-index: 18;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .stage.is-salad-result .salad-result-image { display: block; }
+    .retry-choice-1-image {
+      display: none;
+      position: absolute;
+      z-index: 16;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .stage.is-retry-choice-1 .retry-choice-1-image { display: block; }
+    .share-sheet-image {
+      display: none;
+      position: absolute;
+      z-index: 20;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .stage.is-share-sheet .share-sheet-image { display: block; }
+    .back-button {
+      display: none;
+      position: absolute;
+      z-index: 30;
+      left: 0;
+      top: 1.5%;
+      width: 13%;
+      height: 10%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .stage.is-frame-17 .back-button { display: block; }
+    .share-button {
+      display: none;
+      position: absolute;
+      z-index: 19;
+      left: 37.3%;
+      top: 80.8%;
+      width: 60.6%;
+      height: 14.2%;
+      padding: 0;
+      border: 0;
+      border-radius: 18px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .stage.is-salad-result .share-button { display: block; }
+    .bbq-share-button {
+      display: none;
+      position: absolute;
+      z-index: 19;
+      left: 35.5%;
+      top: 89.5%;
+      width: 60.3%;
+      height: 12.1%;
+      padding: 0;
+      border: 0;
+      border-radius: 18px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .stage.is-frame-17 .bbq-share-button { display: block; }
+    .stage.is-retry .bbq-share-button,
+    .stage.is-salad-result .bbq-share-button,
+    .stage.is-share-sheet .bbq-share-button { display: none; }
+    .retry-choice-random {
+      display: none;
+      position: absolute;
+      z-index: 15;
+      left: 5.05%;
+      top: 63.9%;
+      width: 24.8%;
+      height: 17.55%;
+      padding: 0;
+      border: 0;
+      border-radius: 15px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .stage.is-retry .retry-choice-random { display: block; }
+    .retry-again-button {
+      display: none;
+      position: absolute;
+      z-index: 13;
+      left: 4.8%;
+      top: 81.75%;
+      width: 93.6%;
+      height: 10.4%;
+      padding: 0;
+      border: 0;
+      border-radius: 18px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .stage.is-retry .retry-again-button { display: block; }
+    .retry-choice-middle {
+      display: none;
+      position: absolute;
+      z-index: 9;
+      left: 40.8%;
+      top: 62.55%;
+      width: 30.2%;
+      height: 18.4%;
+      padding: 0;
+      border: 0;
+      border-radius: 15px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .stage.is-retry .retry-choice-middle { display: block; }
+    .retry-choice-good {
+      display: none;
+      position: absolute;
+      z-index: 11;
+      left: 72.5%;
+      top: 64.25%;
+      width: 25%;
+      height: 16.5%;
+      padding: 0;
+      border: 0;
+      border-radius: 15px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .stage.is-retry .retry-choice-good { display: block; }
+    .retry-button {
+      display: none;
+      position: absolute;
+      z-index: 7;
+      left: 5.3%;
+      top: 90.15%;
+      width: 27.2%;
+      height: 9.1%;
+      padding: 0;
+      border: 0;
+      border-radius: 18px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .stage.is-frame-17 .retry-button { display: block; }
+    .good-state-image {
+      display: none;
+      position: absolute;
+      z-index: 4;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      clip-path: inset(46.67% 0 0 0);
+      pointer-events: none;
+    }
+    .stage.is-state-1 .good-state-image { display: block; }
+    .choice-hotspot {
+      position: absolute;
+      z-index: 2;
+      top: 72.414%;
+      width: 25.067%;
+      height: 12.315%;
+      padding: 0;
+      border: 0;
+      border-radius: 15px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .choice-hotspot:focus-visible {
+      outline: 3px solid #1677ff;
+      outline-offset: 3px;
+    }
+    .choice-random { left: 7.733%; }
+    .choice-tangled { left: 41.867%; }
+    .choice-good { left: 67.2%; }
+    .pick-button {
+      position: absolute;
+      z-index: 3;
+      left: 7.733%;
+      top: 89.409%;
+      width: 84.8%;
+      height: 6.897%;
+      padding: 0;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .pick-button:focus-visible {
+      outline: 3px solid #1677ff;
+      outline-offset: 3px;
+    }
+    /* The two food-card rows use the original 126px card pitch so the
+       motion loops back onto the same visual grid. */
+    svg rect[y="105"],
+    svg rect[y="121"],
+    svg rect[y="126"],
+    svg rect[y="129"] {
+      animation: carousel-left 9s linear infinite;
+      will-change: transform;
+    }
+    svg rect[y="232"],
+    svg rect[y="221"],
+    svg rect[y="250"],
+    svg rect[y="254"] {
+      animation: carousel-right 9s linear infinite;
+      will-change: transform;
+    }
+    @keyframes carousel-left {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-126px); }
+    }
+    @keyframes carousel-right {
+      from { transform: translateX(-126px); }
+      to   { transform: translateX(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      svg rect { animation-play-state: paused !important; }
+    }
